@@ -1,27 +1,37 @@
-body{
-    background: linear-gradient(gray,lightgray);
+body {
+    background-color: #555;
+    background-image: radial-gradient(#666 10%, transparent 10%);
+    background-size: 40px 40px;
     min-height: 100vh;
 }
 
-h1{
+h1,
+p {
     font-size: 250%;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     text-align: center;
+    color: white;
 }
 
-.caixa{
-    margin: 100px auto; 
-    display: flex; 
-    justify-content: left; 
-    align-items: flex-start; 
+p {
+    font-size: 100%;
+}
+
+.caixa {
+    margin: 100px auto;
+    display: flex;
+    justify-content: left;
+    align-items: flex-start;
     width: 750px;
     height: 320px;
     background-color: rgb(59, 59, 59);
     border: 10px black solid;
-    padding: 0 10px; 
+    padding: 0 10px;
 }
 
-.tecla{
+
+
+.tecla {
     position: relative;
     border-top: none;
     width: 50px;
@@ -36,7 +46,7 @@ h1{
 
 .tecla:active:not(:has(.caixapreta:active)) {
     background-color: #e0e0e0;
-    box-shadow: inset 0 5px 10px rgba(0,0,0,0.2);
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
 .texto {
@@ -45,7 +55,7 @@ h1{
     font-style: italic;
     font-size: 14px;
     color: #888;
-    user-select: none; 
+    user-select: none;
 }
 
 .caixapreta {
@@ -65,4 +75,38 @@ h1{
     background: #000;
 }
 
+.mapa-teclado {
+    width: 750px;
+    margin: -60px auto 0 auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    font-family: 'Trebuchet MS', sans-serif;
+}
 
+.mapa-teclado h2 {
+    margin: 0 0 15px 0;
+    font-size: 24px;
+}
+
+.linha-mapa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.linha-mapa span {
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.linha-mapa strong {
+    color: #ffd86b;
+}

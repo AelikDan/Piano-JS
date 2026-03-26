@@ -1,22 +1,23 @@
 const audio = new AudioContext();
 
-function tocarNota(freq){
-
+function tocarNota(freq) {
     const osc = audio.createOscillator();
     const gain = audio.createGain();
 
     osc.frequency.value = freq;
-    osc.type = "sine";
+    osc.type = "triangle";
 
     osc.connect(gain);
     gain.connect(audio.destination);
 
-    osc.start();
+    const agora = audio.currentTime;
 
-    setTimeout(()=>{
-        osc.stop();
-    },300);
+    gain.gain.setValueAtTime(0.001, agora);
+    gain.gain.exponentialRampToValueAtTime(0.4, agora + 0.01); // ataque
+    gain.gain.exponentialRampToValueAtTime(0.001, agora + 0.4); // decaimento
 
+    osc.start(agora);
+    osc.stop(agora + 0.4);
 }
 
 const notas = {
@@ -49,13 +50,13 @@ const notas = {
 
 }
 
-for(let nota in notas){
+for (let nota in notas) {
 
     const tecla = document.getElementById(nota);
 
-    if(tecla){
+    if (tecla) {
 
-        tecla.addEventListener("click", function(){
+        tecla.addEventListener("click", function () {
 
             tocarNota(notas[nota]);
 
@@ -95,15 +96,15 @@ const teclado = {
 
 }
 
-document.addEventListener("keydown", function(event){
+document.addEventListener("keydown", function (event) {
 
     const nota = teclado[event.key];
 
-    if(nota){
+    if (nota) {
 
         const tecla = document.getElementById(nota);
 
-        if(tecla){
+        if (tecla) {
             tecla.click();
         }
 
